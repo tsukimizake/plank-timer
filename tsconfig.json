@@ -11,5 +11,5 @@
     "verbatimModuleSyntax": true,
     "noEmit": true
   },
-  "include": ["train-bridge.ts", "train.ts"]
+  "include": ["*.ts", "tests/**/*.ts"]
 }

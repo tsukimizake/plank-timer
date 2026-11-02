@@ -1,16 +1,17 @@
 [Unit]
-Description=Training timer bridge for Home Assistant
-After=network-online.target docker.service
+Description=Training timer
+After=network-online.target sound.target
 Wants=network-online.target
 
 [Service]
 Type=simple
 User=tsukimi
+SupplementaryGroups=audio
 WorkingDirectory=/home/tsukimi/train
-EnvironmentFile=/home/tsukimi/.config/train/environment
-ExecStart=/usr/bin/node /home/tsukimi/train/train-bridge.ts
+ExecStart=/usr/bin/node /home/tsukimi/train/main.ts
 Restart=on-failure
 RestartSec=3
+TimeoutStopSec=5
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=read-only

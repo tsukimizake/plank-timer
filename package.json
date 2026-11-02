@@ -2,11 +2,29 @@
   "name": "train",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "build": "nu --no-config-file scripts/build.nu",
+    "start": "node main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "test:ui": "node --test tests/ui.spec.ts",
+    "format": "elm-format src --yes"
+  },
+  "overrides": {
+    "setem": {
+      "glob": "^14.0.3"
+    }
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
+    "elm": "^0.19.1-6",
+    "elm-format": "^0.8.8",
+    "node-api-headers": "^1.9.0",
+    "playwright": "^1.64.1",
+    "setem": "^1.0.0",
     "typescript": "^7.0.2"
   }
 }
