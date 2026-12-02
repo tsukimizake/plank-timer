@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const dictionary = '/var/lib/mecab/dic/open-jtalk/naist-jdic';
-const voice = '/usr/local/share/open-jtalk/hts_voice_nitech_jp_atr503_m001-1.05/nitech_jp_atr503_m001.htsvoice';
+const voice = '/usr/share/hts-voice/nitech-jp-atr503-m001/nitech_jp_atr503_m001.htsvoice';
 
 export async function speak(message: string, signal: AbortSignal): Promise<void> {
   signal.throwIfAborted();
@@ -14,7 +14,7 @@ export async function speak(message: string, signal: AbortSignal): Promise<void>
   try {
     await writeFile(text, message, 'utf8');
     await run('open_jtalk', ['-x', dictionary, '-m', voice, '-ow', wave, text], signal);
-    await run('aplay', [wave], signal);
+    await run('aplay', ['-D', 'plughw:CARD=Headphones,DEV=0', wave], signal);
   } finally {
     await rm(directory, { recursive: true, force: true });
   }

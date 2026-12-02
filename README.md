@@ -31,22 +31,13 @@ just check
 
 ## Pi の準備
 
-Node.js 24 を用意し、Open JTalk・日本語辞書・ALSA をインストールします。
+Node.js 24 を用意し、Open JTalk・日本語辞書・音声モデル・ALSA をインストールします。
 
 ```nu
-ssh tsukimi@192.168.50.232 sudo apt-get install -y open-jtalk open-jtalk-mecab-naist-jdic alsa-utils
+ssh tsukimi@192.168.50.232 sudo apt-get install -y open-jtalk open-jtalk-mecab-naist-jdic hts-voice-nitech-jp-atr503-m001 alsa-utils
 ```
 
-音声モデルを一度インストールします。使用するのは [NIT ATR503 M001](https://open-jtalk.sourceforge.net/)（名古屋工業大学・東京工業大学、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)）です。
-
-```nu
-ssh tsukimi@192.168.50.232 curl -fL https://downloads.sourceforge.net/open-jtalk/hts_voice_nitech_jp_atr503_m001-1.05.tar.gz -o /tmp/train-voice.tar.gz
-ssh tsukimi@192.168.50.232 sudo mkdir -p /usr/local/share/open-jtalk
-ssh tsukimi@192.168.50.232 sudo tar -xzf /tmp/train-voice.tar.gz -C /usr/local/share/open-jtalk
-ssh tsukimi@192.168.50.232 aplay -L
-```
-
-再生先は ALSA の `default` を使います。Pi 側で既定出力をスピーカーに設定してください。アプリ側のデバイス設定はありません。
+音声モデルは [NIT ATR503 M001](https://open-jtalk.sourceforge.net/) です。再生先は Pi の 3.5mm 音声端子（ALSA の `Headphones`）に固定しています。
 
 ## デプロイ
 

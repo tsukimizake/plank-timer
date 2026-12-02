@@ -28,14 +28,14 @@ test('synthesizes Japanese text, plays the result, then removes temporary files'
       wave = wavePath(args);
       assert.deepEqual(args, [
         '-x', '/var/lib/mecab/dic/open-jtalk/naist-jdic',
-        '-m', '/usr/local/share/open-jtalk/hts_voice_nitech_jp_atr503_m001-1.05/nitech_jp_atr503_m001.htsvoice',
+        '-m', '/usr/share/hts-voice/nitech-jp-atr503-m001/nitech_jp_atr503_m001.htsvoice',
         '-ow', wave, join(dirname(wave), 'message.txt'),
       ]);
       assert.equal(readFileSync(args.at(-1)!, 'utf8'), '交代。あと10秒。$(exit 1)');
       return synthesize(args, options);
     }
     assert.equal(command, 'aplay');
-    assert.deepEqual(args, [wave]);
+    assert.deepEqual(args, ['-D', 'plughw:CARD=Headphones,DEV=0', wave]);
     assert.equal(readFileSync(wave, 'utf8'), 'WAVE');
     return spawn(process.execPath, ['-e', 'process.exit(0)'], options);
   });

@@ -16,9 +16,9 @@ export const WORKOUTS = {
     rounds: 1,
     steps: [
       { message: 'ダイアゴナルプランク', seconds: 30, cues: [20, 10] },
-      { message: '交代', seconds: 30, cues: [20, 10] },
+      { message: '逆', seconds: 30, cues: [20, 10] },
       { message: 'サイドプランク', seconds: 30, cues: [20, 10] },
-      { message: '交代', seconds: 30, cues: [20, 10] },
+      { message: '逆', seconds: 30, cues: [20, 10] },
       { message: 'バックプランク', seconds: 30, cues: [20, 10] },
     ],
   },
